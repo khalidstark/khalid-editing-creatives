@@ -10,6 +10,7 @@ fx=json.load(open(os.path.join(W,"fixes.json")))
 FIX, HOT = fx["fix"], set(fx.get("hot",[]))
 
 def seg_of(t):
+    """Index of the kept segment containing time t (the nearest one if t falls in a cut)."""
     best,bd=0,1e9
     for i,(a,b) in enumerate(keep):
         if a<=t<=b: return i
@@ -19,6 +20,7 @@ def seg_of(t):
 off=[];acc=0.0
 for a,b in keep: off.append(acc); acc+=b-a
 def newt(t,si):
+    """Map source time t to output time, clamped inside kept segment si."""
     a,b=keep[si]; return off[si]+(max(a,min(b,t))-a)
 
 cards=[]
