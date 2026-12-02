@@ -142,9 +142,11 @@ for a, b in iv:
     else: merged.append([a, b])
 gone = sum(b - a for a, b in merged)
 
-def shift(t):                                    # وقت جديد بعد الحذف
+def shift(t):
+    """الوقت الجديد للحظة t بعد حذف المقاطع المدموجة اللي قبلها."""
     return t - sum(min(t, b) - a for a, b in merged if a < t)
 def inside(t):
+    """هل اللحظة t داخل مقطع محذوف؟"""
     return any(a - 1e-6 <= t <= b + 1e-6 for a, b in merged)
 
 print("راح ينشال:")
