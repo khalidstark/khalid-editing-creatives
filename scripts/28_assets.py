@@ -41,14 +41,18 @@ def get(url, headers=None, timeout=25, raw=False):
     return r.stdout if raw else json.loads(r.stdout.decode("utf-8"))
 
 def keys():
+    """API keys for Pexels and Pixabay: environment variables first, then keys.json."""
     k = _paths.load("keys.json", {})
     return {"pexels": os.environ.get("PEXELS_API_KEY") or k.get("pexels"),
             "pixabay": os.environ.get("PIXABAY_API_KEY") or k.get("pixabay")}
 
-def slugify(q): return re.sub(r"[^a-z0-9]+", "-", q.lower()).strip("-")[:40] or "q"
+def slugify(q):
+    """Lowercase, dash-separated folder name for a query (max 40 chars, "q" if empty)."""
+    return re.sub(r"[^a-z0-9]+", "-", q.lower()).strip("-")[:40] or "q"
 
 # ── المصادر: كل وحدة ترجّع [{src, thumb, full, w, h, title, author, license, page, kind}] ──
 def s_commons(q, kind, n, portrait):
+    """Wikimedia Commons search; skips NC/ND/non-free licences and icons."""
     if kind == "icon": return []                                  # الأيقونات من Iconify (SVG نظيف)
     ft = {"photo": "filetype:bitmap", "video": "filetype:video", "icon": "filetype:drawing"}.get(kind, "")
     u = ("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
@@ -66,6 +70,7 @@ def s_commons(q, kind, n, portrait):
     return out
 
 def s_openverse(q, kind, n, portrait):
+    """Openverse photo search limited to commercially usable licences."""
     if kind not in ("photo", "any"): return []
     p = {"q": q, "page_size": n, "license_type": "commercial", "mature": "false"}
     if portrait: p["aspect_ratio"] = "tall"
@@ -75,6 +80,7 @@ def s_openverse(q, kind, n, portrait):
              "page": x.get("foreign_landing_url"), "kind": "photo"} for x in r.get("results", [])]
 
 def s_pexels(q, kind, n, portrait):
+    """Pexels photo/video search (needs a key); icons are not searched."""
     k = keys()["pexels"]
     if not k or kind == "icon": return []
     vid = kind == "video"
@@ -97,6 +103,7 @@ def s_pexels(q, kind, n, portrait):
     return out
 
 def s_pixabay(q, kind, n, portrait):
+    """Pixabay photo/video search (needs a key); icons are not searched."""
     k = keys()["pixabay"]
     if not k or kind == "icon": return []
     vid = kind == "video"
@@ -119,6 +126,7 @@ def s_pixabay(q, kind, n, portrait):
     return out
 
 def s_iconify(q, kind, n, portrait):
+    """Iconify icon search: coloured sets first, at most 2 icons per set."""
     if kind != "icon": return []
     # البحث العام يطلّع الخطية بس — المجموعات الملوّنة تنطلب بالاسم (prefixes)، ثم نكمّل بالعام
     color = "fluent-emoji-flat,noto,twemoji,openmoji,streamline-emojis,flat-color-icons,fxemoji,emojione,logos,skill-icons"
