@@ -36,6 +36,7 @@ for n in ('BehindPerson', 'VideoOverlay', 'Scenes'): R.pop(n, None)
 bad = 0
 
 def merge(iv):
+    """Merge overlapping or touching (start, end) intervals into a sorted list."""
     iv = sorted(iv); out = []
     for x,y in iv:
         if out and x <= out[-1][1]+0.01: out[-1][1] = max(out[-1][1], y)
@@ -65,6 +66,7 @@ for n,(A,B) in sorted(R.items(), key=lambda kv: kv[1][0]):
     for m in re.finditer(r'assemble\([^)]*?,\s*(\d+\.\d+)\s*,\s*(\d+\.\d+)', body): iv.append((float(m.group(1)), float(m.group(2)) + 0.55))
     wsv = {m.group(1): int(m.group(2)) for m in re.finditer(r'(\w+)\s*=\s*W\((\d+)\)', body)}
     def wt(i, k):
+        """Start time of word k in card i, or None if it does not exist."""
         try: return CARDS[i]['w'][k]['s']
         except Exception: return None
     for m in re.finditer(r'W\((\d+)\)\[(\d+)\]\.s', body):
