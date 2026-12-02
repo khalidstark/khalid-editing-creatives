@@ -5,6 +5,7 @@
 import sys, os, subprocess, wave, numpy as np
 W = os.path.abspath(sys.argv[1]) + '/'; OUT = sys.argv[2]
 def rd(p):
+    """Read a 16/24-bit or 8-bit WAV as a mono float array in [-1, 1]."""
     w = wave.open(p); b = w.readframes(w.getnframes()); sw = w.getsampwidth(); ch = w.getnchannels()
     if sw == 3:
         a = np.frombuffer(b, dtype=np.uint8).reshape(-1,3).astype(np.int32)
