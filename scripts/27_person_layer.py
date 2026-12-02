@@ -38,6 +38,7 @@ FW, FH = 1080, 1920
 
 def ff(*a): subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 def probe(f, what):
+    """Run ffprobe on the first video stream of f and return the requested field(s) as text."""
     return subprocess.run(["ffprobe","-v","error","-select_streams","v:0","-show_entries",what,"-of","csv=p=0:s=x",f],
                           capture_output=True, text=True).stdout.strip()
 
@@ -48,6 +49,7 @@ except ImportError:
 
 # ── نفس قصّ الزوم اللي يسويه 03_cut_zoom.py (عشان الطبقة والغرفة تنطبق على الفيديو بالبكسل) ──
 def zoom_plan():
+    """Return (zoom levels, vertical anchor, kept segments, output start offset of each segment)."""
     th = json.load(open(P("theme.json"))) if os.path.exists(P("theme.json")) else {}
     Z = [1.00,1.08,1.00,1.06,1.00,1.12,1.04,1.14,1.00,1.08,1.00,1.05,1.10,1.00]
     anch = float(th.get("zoomAnchor", 0.30)) if isinstance(th.get("zoomAnchor"), (int, float)) else 0.30
@@ -58,11 +60,13 @@ def zoom_plan():
     return Z, anch, keep, off
 
 def seg_at(t, off):
+    """Index of the kept segment that contains output time t."""
     i = 0
     while i + 1 < len(off) and off[i + 1] <= t + 1e-6: i += 1
     return i
 
 def crop_like_cut(img, z, anch):
+    """Centre-crop img by zoom z at the given vertical anchor and resize to the frame size."""
     H, Wd = img.shape[:2]
     cw, ch = int(Wd / z) // 2 * 2, int(H / z) // 2 * 2
     x, y = (Wd - cw) // 2, int((H - ch) * anch)
