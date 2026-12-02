@@ -16,14 +16,17 @@ HOME = (os.environ.get("KEC_HOME") or os.environ.get("VEB_HOME")
         or (_OLD if os.path.isdir(_OLD) and not os.path.isdir(_NEW) else _NEW))
 
 def ensure():
+    """ينشئ مجلد بيانات المستخدم ومجلداته الفرعية لو ناقصة، ويرجّع مساره."""
     for d in ("", "sounds", "refs", "tools"):
         os.makedirs(os.path.join(HOME, d), exist_ok=True)
     return HOME
 
 def data(*p):
+    """مسار ملف أو مجلد داخل مجلد بيانات المستخدم."""
     return os.path.join(HOME, *p)
 
 def load(name, default):
+    """يقرأ ملف JSON من مجلد بيانات المستخدم، ويرجّع القيمة الافتراضية لو الملف غير موجود."""
     p = data(name)
     if not os.path.exists(p):
         return default
