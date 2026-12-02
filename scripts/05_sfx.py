@@ -16,8 +16,12 @@ n = int(DUR * SR) + SR
 buf = np.zeros(n)
 rng = np.random.RandomState(11)
 
-def T(d):            return np.arange(int(d * SR)) / SR
-def norm(x):         return x / (np.max(np.abs(x)) + 1e-9)
+def T(d):
+    """محور الزمن بالثواني لمدة d، بمعدل العينات SR."""
+    return np.arange(int(d * SR)) / SR
+def norm(x):
+    """تطبيع الإشارة لقمّة ١ (والـ 1e-9 تمنع القسمة على صفر للصمت)."""
+    return x / (np.max(np.abs(x)) + 1e-9)
 def lp(x, a0, a1, n=1):
     """تمرير-منخفض بتردد متحرك. n = عدد المراحل — كل مرحلة تزيد حدّة الانحدار
     ٦ ديسيبل/أوكتاف. مرحلة وحدة ما تكفي للأصوات الغامقة (خطوات، طيران):
@@ -62,6 +66,7 @@ def whoosh(dur=0.34, up=True):
     return norm(y * env)
 
 def thud(f0=135, f1=58, dur=0.30):
+    """ضربة غامقة: جيب ينزل من f0 إلى f1 هرتز مع طقّة ضجيج قصيرة في البداية."""
     t = T(dur)
     f = f0 * np.exp(np.log(f1 / f0) * t / dur)
     s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.085)
@@ -69,6 +74,7 @@ def thud(f0=135, f1=58, dur=0.30):
     return norm(s)
 
 def tap(dur=0.09):
+    """نقرة خفيفة قصيرة: ضجيج مفلتر يخمد بسرعة مع بداية ناعمة."""
     t = T(dur)
     s = lp(rng.randn(len(t)), 0.22, 0.05) * np.exp(-t / 0.013)
     return norm(s * np.minimum(1.0, t / 0.0012))
