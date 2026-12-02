@@ -22,8 +22,11 @@ ARGS = [a for a in sys.argv[3:] if not a.startswith("--")]
 P = lambda n: os.path.join(W, n)
 PAD_L, PAD_R, MIN_SEG = 0.08, 0.12, 0.20
 
-def load(n): return json.load(open(P(n), encoding="utf-8"))
+def load(n):
+    """Read the JSON file n from the work folder."""
+    return json.load(open(P(n), encoding="utf-8"))
 def save(n, d):
+    """Write d to n in the work folder, keeping .orig (first save) and .bak (previous) copies; does nothing in --dry mode."""
     if DRY: return
     if os.path.exists(P(n)):
         if not os.path.exists(P(n + ".orig")): shutil.copy(P(n), P(n + ".orig"))
@@ -37,11 +40,14 @@ import re as _re, difflib
 _STOP = {"في","من","على","الى","إلى","عن","مع","هذا","هذي","هذه","ذلك","اللي","الي",
          "و","او","أو","ثم","بس","يا","ان","أن","إن","ما","لا","كل","كان","صار","هو","هي"}
 def _norm(w):
+    """Normalise an Arabic word for comparison: strip diacritics and tatweel, unify alef/ta marbuta/ya forms, drop a leading \"ال\"."""
     w = _re.sub(r"[\u064B-\u0652\u0640]", "", w)          # تشكيل وتطويل
     w = w.replace("أ","ا").replace("إ","ا").replace("آ","ا").replace("ة","ه").replace("ى","ي")
     if len(w) > 4 and w.startswith("ال"): w = w[2:]
     return w
-def _words(c): return [_norm(x["t"]) for x in c["w"]]
+def _words(c):
+    """Normalised words of caption card c."""
+    return [_norm(x["t"]) for x in c["w"]]
 def _sim(a, b):
     """تشابه جملتين: نسبة الكلمات المشتركة من الأقصر + تشابه الحروف"""
     wa, wb = [w for w in a if w not in _STOP], [w for w in b if w not in _STOP]
@@ -50,6 +56,7 @@ def _sim(a, b):
     chars  = difflib.SequenceMatcher(None, " ".join(a), " ".join(b)).ratio()
     return max(shared, chars)
 def find_dupes(cards, win=2, th=0.60):
+    """Return (i, j, similarity) for each card i whose text matches a later card j within win cards at or above threshold th."""
     out = []
     for i in range(len(cards) - 1):
         for j in range(i + 1, min(i + 1 + win, len(cards))):
@@ -59,6 +66,7 @@ def find_dupes(cards, win=2, th=0.60):
 
 caps = load("caps.json"); cards = caps["cards"]
 def line(i, c):
+    """Format card c as a numbered script line with its start time."""
     txt = " ".join(w["t"] for w in c["w"])
     return f"{i+1:>3}  [{int(c['s']//60):02d}:{c['s']%60:05.2f}]  {txt}"
 
