@@ -30,12 +30,14 @@ if os.path.exists(_sj) and "colorRegion" in json.load(open(_sj)):
     _r = json.load(open(_sj))["colorRegion"]; REG = (slice(_r[0], _r[1]), slice(_r[2], _r[3]))
 
 def probe(f):
+    """Return ffprobe's colour and size fields for the first video stream of f."""
     o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                         "stream=color_range,color_space,color_primaries,color_transfer,width,height",
                         "-of", "json", f], capture_output=True, text=True).stdout
     return json.loads(o)["streams"][0]
 
 def planes(f, t):
+    """Mean Y, U, V of the checked region in the frame at t seconds, or None if the frame can't be read."""
     cmd = ["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", f, "-frames:v", "1",
            "-f", "rawvideo", "-pix_fmt", "yuv444p", "-"]
     b = np.frombuffer(subprocess.run(cmd, capture_output=True).stdout, np.uint8).astype(float)
