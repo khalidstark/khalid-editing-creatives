@@ -38,7 +38,9 @@ K = os.path.dirname(os.path.abspath(__file__))
 OUT = P("spot"); FPS = 30
 TARGETS = ("person", "object", "area", "frame")
 
-def ff(*a): subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
+def ff(*a):
+    """Run ffmpeg quietly with the given arguments; raise if it fails."""
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 
 if CMD == "off":
     for f in ("spotlight.json", "spotlight.out.json"):
@@ -80,6 +82,7 @@ if os.path.exists(P("person.out.json")):
                 print(f"⚠️ النافذة {n} تتداخل مع نافذة قصّ الشخص {pw['a']:.2f}→{pw['b']:.2f} — ما راح تبان هناك")
 
 def tool(name, swift):
+    """Return the command list for the compiled Swift helper, rebuilding it when the source is newer."""
     b = _paths.data("tools", name)
     if not os.path.exists(b) or os.path.getmtime(b) < os.path.getmtime(os.path.join(K, swift)):
         _paths.ensure()
@@ -87,10 +90,12 @@ def tool(name, swift):
         if r.returncode: sys.exit("⛔ أدوات Xcode ناقصة — شغّل 00_setup.sh --install\n" + r.stderr.decode()[-400:])
     return [b]
 def personmask_cmd():
+    """Command for the person-mask tool: the Swift binary on macOS, personmask.py elsewhere."""
     return tool("personmask", "personmask.swift") if platform.system() == "Darwin" \
         else [sys.executable, os.path.join(K, "personmask.py")]
 
 def hexcol(g, th):
+    """Resolve a colour name from theme th (or a #hex string) to a BGR float32 array."""
     g = th.get(g or "acc", th.get("acc", "#FFD400")) if not (g or "").startswith("#") else g
     g = (g or "#FFD400").lstrip("#"); return np.array([int(g[4:6], 16), int(g[2:4], 16), int(g[0:2], 16)], np.float32)
 
