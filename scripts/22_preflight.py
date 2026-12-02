@@ -22,6 +22,7 @@ SCENES = MODE == "full"
 HAS_SFX = os.path.exists(os.path.join(W, "sfx.json")) or os.path.exists(os.path.join(W, "sfx_events.json"))
 
 def run(label, cmd):
+    """Run a check command in the work folder; return (label, passed, last output line, full output)."""
     r = subprocess.run(cmd, capture_output=True, text=True, cwd=W)
     out = (r.stdout + r.stderr).strip().splitlines()
     last = next((l for l in reversed(out) if l.strip()), "")
@@ -84,6 +85,7 @@ if OUT:
     if os.path.exists(os.path.join(W, "voice.wav")):
         rows.append(run("20 الصوت كما دخل", [sys.executable, f"{K}/20_voice_check.py", W, OUT]))
     def br(f):
+        """Video bit rate of file f in bits per second, or 0 if unknown."""
         o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=bit_rate", "-of", "csv=p=0", f], capture_output=True, text=True).stdout.strip()
         return int(o) if o.isdigit() else 0
     src = os.path.join(W, "src.mov"); a, b = br(src) if os.path.exists(src) else 0, br(OUT)
