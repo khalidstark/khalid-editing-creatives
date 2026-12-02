@@ -16,24 +16,30 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _paths
 
 def arg(k, d=None):
+    """Value following flag k on the command line, or d when the flag is absent."""
     return sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 
 def hx(c):
+    """Parse "#rgb" or "#rrggbb" into an (r, g, b) tuple of floats in 0..1."""
     c = c.strip().lstrip('#')
     if len(c) == 3: c = ''.join(x * 2 for x in c)
     return tuple(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))
 
 def tohex(rgb):
+    """Format an (r, g, b) tuple of 0..1 floats as "#RRGGBB", clamping out-of-range values."""
     return '#' + ''.join(f'{max(0, min(255, round(v * 255))):02X}' for v in rgb)
 
 def lum(rgb):
+    """WCAG relative luminance of an (r, g, b) tuple in 0..1."""
     f = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
     r, g, b = map(f, rgb); return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 def mix(a, b, k):
+    """Linear blend from colour a to colour b; k=0 gives a, k=1 gives b."""
     return tuple(x + (y - x) * k for x, y in zip(a, b))
 
 def shift(rgb, dl=0.0, ds=0.0, dh=0.0):
+    """Shift a colour in HLS space (lightness, saturation, hue); l and s are clamped to 0..1."""
     h, l, s = colorsys.rgb_to_hls(*rgb)
     return colorsys.hls_to_rgb((h + dh) % 1, max(0, min(1, l + dl)), max(0, min(1, s + ds)))
 

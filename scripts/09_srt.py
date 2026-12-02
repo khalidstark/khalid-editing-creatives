@@ -10,6 +10,7 @@ caps = json.load(open(os.path.join(W, "caps.json")))
 cards = caps["cards"]
 
 def ts(t):
+    """Format seconds as an SRT timestamp HH:MM:SS,mmm."""
     t = max(0.0, float(t))
     h = int(t // 3600); m = int(t % 3600 // 60); s = int(t % 60); ms = int(round((t - int(t)) * 1000))
     if ms == 1000: s += 1; ms = 0
@@ -17,6 +18,7 @@ def ts(t):
 
 MAXCH = 42          # سطر أطول من كذا ينقص بالجوال
 def wrap(words):
+    """Wrap words into at most two subtitle lines of about MAXCH characters."""
     lines, cur = [], ""
     for w in words:
         cand = (cur + " " + w).strip()
