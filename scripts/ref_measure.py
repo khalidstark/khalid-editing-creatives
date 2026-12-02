@@ -16,6 +16,7 @@ print(f"المدة {DUR:.1f} ث · {len(v)} إطار\n")
 
 # ═══ الكاميرا
 def shift(p, c, r=8):
+    """أفضل إزاحة (dx, dy, فرق) بين الإطار السابق p والحالي c: dx ضمن ±r بكسل و dy ضمن ±3."""
     best = (0, 0, 1e18)
     for dx in range(-r, r+1):
         for dy in range(-3, 4):
