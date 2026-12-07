@@ -74,6 +74,7 @@ def crop_like_cut(img, z, anch):
 
 # ── قاصّ الشخص: مكتبة أبل بالماك · mediapipe بغيره (نفس اللي يستعمله 11 و12) ──
 def personmask_cmd():
+    """Command that runs the person-mask tool: Apple's binary on macOS (compiled on first use), mediapipe elsewhere."""
     if platform.system() == "Darwin":
         b = _paths.data("tools", "personmask")
         if not os.path.exists(b):
