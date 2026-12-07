@@ -7,6 +7,7 @@
 import sys, numpy as np
 from PIL import Image, ImageDraw, ImageOps, ImageFilter
 def halftone(src,out,cell=6,crop=None,ink=(26,24,22),paper=(236,230,219),maxw=1100):
+    """Write a black-and-white halftone dot version of src to out (optional crop box, dot cell size, max width)."""
     im=Image.open(src).convert('L')
     if crop: im=im.crop(crop)
     if im.width>maxw: im=im.resize((maxw,int(im.height*maxw/im.width)))
@@ -18,6 +19,7 @@ def halftone(src,out,cell=6,crop=None,ink=(26,24,22),paper=(236,230,219),maxw=11
             if r>0.35: cx,cy=x+cell/2+((y//cell)%2)*cell/2,y+cell/2; d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=ink)
     S.save(out); print(out,S.size)
 def sticker(src,out,thr=95):
+    """Cut the dark object out of src (pixels darker than thr) and give it a white sticker border."""
     im=Image.open(src).convert('RGB'); L=np.asarray(im.convert('L')).astype(float)
     ys,xs=np.where(L<thr-25); cy,cx=int(np.median(ys)),int(np.median(xs)); W,H=im.size
     c=im.crop((max(0,cx-420),max(0,cy-300),min(W,cx+420),min(H,cy+300)))
