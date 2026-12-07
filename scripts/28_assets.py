@@ -153,6 +153,7 @@ SOURCES = {"pexels": s_pexels, "pixabay": s_pixabay, "commons": s_commons, "open
 
 # ── ورقة الاختيار: مصغّرات مرقّمة بصورة وحدة ──
 def svg_png(svg_path, out_png):
+    """Render an SVG to a PNG thumbnail with macOS qlmanage; return True on success, False elsewhere."""
     if platform.system() == "Darwin":
         d = os.path.dirname(svg_path)
         subprocess.run(["qlmanage", "-t", "-s", "300", "-o", d, svg_path], capture_output=True)
@@ -161,6 +162,7 @@ def svg_png(svg_path, out_png):
     return False
 
 def sheet(items, folder, out):
+    """Save a contact sheet of the numbered candidate images in `folder`, labelled with kind, orientation and size."""
     from PIL import Image, ImageDraw, ImageFont
     cell, cols = 300, 4
     rows = (len(items) + cols - 1) // cols
