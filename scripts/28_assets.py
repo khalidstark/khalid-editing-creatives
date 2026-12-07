@@ -199,6 +199,7 @@ if CMD == "search":
         except Exception: notes.append(f"{s}:✗")
     # ترتيب: المقاطع/الصور العمودية الكبيرة أول، وتنويع بين المصادر
     def rank(it):
+        """Sort key: portrait items first when portrait is wanted, then larger short side."""
         w, h = it.get("w") or 0, it.get("h") or 0
         return (-(h >= w) if portrait else 0, -min(w, h))
     by = {}
