@@ -36,7 +36,9 @@ K = os.path.dirname(os.path.abspath(__file__))
 OUT = P("person"); FPS = 30
 FW, FH = 1080, 1920
 
-def ff(*a): subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
+def ff(*a):
+    """Run ffmpeg quietly, overwriting outputs, and raise if it fails."""
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 def probe(f, what):
     """Run ffprobe on the first video stream of f and return the requested field(s) as text."""
     return subprocess.run(["ffprobe","-v","error","-select_streams","v:0","-show_entries",what,"-of","csv=p=0:s=x",f],
