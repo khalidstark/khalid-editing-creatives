@@ -54,6 +54,7 @@ Downloads use `curl`, which uses system certificates. That avoids the common mac
 0  setup check            scripts/00_setup.sh
 0.5 onboarding (once)     brand colors, font, style, captions, restrictions → profile.json
 1  project folder         ~/Documents/khalid-editing-creatives/projects/<name>/
+2  take the video         copy the raw clip into the project as src.mov
 3  silence cut            01_cut_plan.py
 4  transcription          01b_transcribe.py  (word-level timing)
 5  corrections+captions   fixes.json → 02_captions.py
