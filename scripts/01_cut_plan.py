@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
 """خطة القص: يقيس السكتات بالصوت ويطلع مقاطع الكلام.  الاستخدام: python3 01_cut_plan.py <workdir>"""
 import subprocess, re, json, sys, os
+if len(sys.argv) < 2:
+    sys.exit("الاستخدام: python3 01_cut_plan.py <workdir>")
 W = os.path.abspath(sys.argv[1]); SRC = os.path.join(W, "src.mov")
+if not os.path.exists(SRC):
+    sys.exit(f"ما لقيت الفيديو: {SRC}")
 NOISE, MIND, PAD, MERGE = "-32dB", 0.35, 0.13, 0.20
 
 dur = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration",
