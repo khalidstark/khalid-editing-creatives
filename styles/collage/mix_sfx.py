@@ -24,6 +24,7 @@ import _paths; _paths.ensure()
 # مكتبة أصوات المستخدم (sounds/ بمجلد بياناته) + أصوات المقطع نفسه (<work>/sounds/) — الثانية تغلب لو تشابه الاسم
 BANKDIR=_paths.data('sounds')
 def rdw(p):
+    """يقرأ ملف wav (16 أو 24 بت) ويرجع مصفوفة float32 بين -1 و1 بشكل (عيّنات، قنوات)."""
     w=wave.open(p); b=w.readframes(w.getnframes()); ch=w.getnchannels(); sw=w.getsampwidth()
     if sw==2: x=np.frombuffer(b,'<i2').astype(np.float32)/32768
     else:
