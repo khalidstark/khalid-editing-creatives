@@ -32,7 +32,7 @@ function resolvePuppeteer(){
   for(const p of [process.env.PUPPETEER_PATH,'puppeteer-core','puppeteer',
       path.join(process.cwd(),'node_modules/puppeteer-core'),
       require('path').join(require('./_paths').HOME,'tools','node_modules','puppeteer-core')]) {
-    if(!p) continue; try{ return require(p); }catch(e){}
+    if(!p) continue; try{ return require(p); }catch{}
   }
   throw new Error('ما لقيت puppeteer-core — ثبّته: npm i puppeteer-core');
 }
@@ -126,9 +126,9 @@ async function ensureFont(p,FF){
       // حدود كرت الفيديو (إطاره وظله) مو نصاً — نتجاهل شريطاً حولها
       /* لحظة «ملء الكادر»: صورة تحلّ محل الفيديو (صورة ضيف مثلاً) — لقطة لا رسم،
          فتُقاس كما يُقاس الفيديو: تُتخطّى. المشهد يعلنها عبر window.__bleed. */
-      let _bleed=false; try{ _bleed=(window.__bleed&&window.__bleed(t))||(window.__flash&&window.__flash(t)); }catch(e){}
+      let _bleed=false; try{ _bleed=(window.__bleed&&window.__bleed(t))||(window.__flash&&window.__flash(t)); }catch{}
       if(_bleed){ skipped++; continue; }
-      let R=null; try{ R=window.vrect?window.vrect(t):null; }catch(e){}
+      let R=null; try{ R=window.vrect?window.vrect(t):null; }catch{}
       if(noVideo) R=null;   /* ما فيه كرت فيديو نتجاهل حوافه */
       const onEdge=(x,y)=>{
         if(!R) return false;

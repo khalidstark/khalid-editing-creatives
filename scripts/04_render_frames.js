@@ -14,7 +14,7 @@ function resolvePuppeteer(){
   for(const p of [process.env.PUPPETEER_PATH,'puppeteer-core','puppeteer',
       path.join(process.cwd(),'node_modules/puppeteer-core'),
       require('path').join(require('./_paths').HOME,'tools','node_modules','puppeteer-core')]) {
-    if(!p) continue; try{ return require(p); }catch(e){}
+    if(!p) continue; try{ return require(p); }catch{}
   }
   throw new Error('ما لقيت puppeteer-core — ثبّته: npm i puppeteer-core');
 }
@@ -84,7 +84,7 @@ async function ensureFont(p,FF){
       if(!isFinite(a)||!isFinite(b)) throw new Error('range يحتاج وقتين: <من> <إلى>');
       i0=Math.max(0,Math.floor(a*FPS)); i1=Math.min(n,Math.ceil(b*FPS)+1);
     }
-    const done=f=>{try{return fs.statSync(f).size>2000;}catch(e){return false;}};
+    const done=f=>{try{return fs.statSync(f).size>2000;}catch{return false;}};
     let skipped=0,drawn=0;
     for(let i=i0;i<i1;i++){
       const f=W+'out/'+String(i).padStart(5,'0')+'.png';

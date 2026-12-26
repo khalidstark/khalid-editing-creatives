@@ -6,7 +6,7 @@ const OUT=path.resolve(process.argv[2]);
 const K=require('./_paths');
 const TH=JSON.parse(fs.readFileSync(process.argv[3]||K.data('profile.json'),'utf8'));
 function pup(){ for(const p of ['puppeteer-core','puppeteer',path.join(K.HOME,'tools','node_modules','puppeteer-core')])
-  { try{ return require(p); }catch(e){} } throw new Error('ما لقيت puppeteer-core'); }
+  { try{ return require(p); }catch{} } throw new Error('ما لقيت puppeteer-core'); }
 const CHROME=require('./_paths').chrome();
 const SIZES=[[1080,1920,'ريلز-ستوري'],[1080,1350,'منشور-عمودي'],[1080,1080,'مربع'],
              [1920,1080,'أفقي'],[1280,720,'ثمنيل-يوتيوب']];

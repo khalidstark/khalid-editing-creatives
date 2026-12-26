@@ -13,7 +13,7 @@ const caps=JSON.parse(fs.readFileSync(W+'caps.json','utf8'));
 const FPS=30, MAXW=4, MINDUR=0.85;
 
 const words=c=>c.w.map(w=>w.t).join(' ');
-if(MODE==='off'){ try{fs.unlinkSync(W+'behind.json');}catch(e){} console.log('انلغى التأثير.'); process.exit(0); }
+if(MODE==='off'){ try{fs.unlinkSync(W+'behind.json');}catch{} console.log('انلغى التأثير.'); process.exit(0); }
 
 if(MODE==='plan'){
   console.log('الجُمل اللي تنفع يمرّ كلامها ورا الشخص (قصيرة وواضحة):');

@@ -9,7 +9,7 @@ const MINGAP=22;      /* أقل مسافة رأسية بين نصين متحاذ
 function resolvePuppeteer(){
   for(const p of [process.env.PUPPETEER_PATH,'puppeteer-core',
       path.join(require('./_paths').HOME,'tools','node_modules','puppeteer-core')]){
-    if(!p) continue; try{ return require(p); }catch(e){}
+    if(!p) continue; try{ return require(p); }catch{}
   }
   throw new Error('ما لقيت أداة الرسم — شغّل scripts/00_setup.sh --install');
 }

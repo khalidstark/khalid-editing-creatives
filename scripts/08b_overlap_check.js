@@ -10,7 +10,7 @@ const STEP=parseFloat(process.argv[3]||'0.25');
 function resolvePuppeteer(){
   for(const p of [process.env.PUPPETEER_PATH,'puppeteer-core',
       path.join(require('./_paths').HOME,'tools','node_modules','puppeteer-core')]){
-    if(!p) continue; try{ return require(p); }catch(e){}
+    if(!p) continue; try{ return require(p); }catch{}
   }
   throw new Error('ما لقيت أداة الرسم — شغّل scripts/00_setup.sh --install');
 }
@@ -71,7 +71,7 @@ async function ensureFont(p,FF){
   const overVideo=[], overCaption=[], belowBand=[];
   for(let t=0;t<dur;t+=STEP){
     /* لقطة ملء الكادر (صورة تحلّ محل الفيديو) — ليست رسماً فوق الوجه */
-    const bl=await p.evaluate(t=>{try{return (window.__bleed&&window.__bleed(t))||(window.__flash&&window.__flash(t));}catch(e){return false;}},t);
+    const bl=await p.evaluate(t=>{try{return (window.__bleed&&window.__bleed(t))||(window.__flash&&window.__flash(t));}catch{return false;}},t);
     if(bl) continue;
     const r=await p.evaluate((t,BGC,PAD)=>{
       const X=document.getElementById('cv').getContext('2d');
