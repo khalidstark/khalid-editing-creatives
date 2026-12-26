@@ -40,6 +40,7 @@ EV=json.load(open(W+'sfx_events.json'))
 # ⑥ اللصق بالكلمة (حاكم 05b ①): كل حدث يلتصق بأقرب بداية كلمة داخل ±0.45 ث
 _caps=json.load(open(W+'caps.json')); _WD=sorted(w['s'] for c in _caps['cards'] for w in c['w'])
 def _snap(t):
+    """يلصق الزمن t بأقرب بداية كلمة إن كانت ضمن ±0.45 ث، وإلا يتركه كما هو."""
     b=min(_WD,key=lambda z:abs(z-t)); return round(b,3) if abs(b-t)<=0.45 else t
 EV=[([_snap(e[0])] if not str(e[1]).endswith('_bed') else [e[0]])+list(e[1:]) for e in EV]   # الفرشة ما تُلصق بكلمة
 bad=[e for e in EV if e[1] not in BANK]
