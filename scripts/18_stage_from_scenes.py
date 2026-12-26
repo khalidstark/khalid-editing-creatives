@@ -72,7 +72,7 @@ for a,b in zip(ST, ST[1:]): a['e'] = b['s']
 ST[-1]['e'] = 999
 ST = [dict(s=x['s'], e=x['e'], m=x['m'], **({'h':1} if x.get('h') else {})) for x in ST]
 for a,b in zip(ST, ST[1:]): assert abs(a['e']-b['s']) < 1e-6, (a,b)
-json.dump(ST, open(W+'stage.json','w'), ensure_ascii=False, indent=1)
+json.dump(ST, open(W+'stage.json','w',encoding='utf-8'), ensure_ascii=False, indent=1)
 
 sp = W+'sfx.json'; d = json.load(open(sp)) if os.path.exists(sp) else {}
 # الومضة بلا ووش — القطع الفوري صوته الدلالي (غالق · ضربة) لا انتقال
@@ -82,7 +82,7 @@ d['whoosh_down'] = [b['s'] for a,b in zip(ST,ST[1:]) if b['m']=='FULL' and a['m'
 _sem = [t for k in ('shutter','ding','thud','glass','type','reveal') for t in d.get(k,[])]
 for k in ('whoosh_up','whoosh_down'):
     d[k] = [t for t in d[k] if all(abs(t-x) > 0.45 for x in _sem)]
-json.dump(d, open(sp,'w'), ensure_ascii=False, indent=1)
+json.dump(d, open(sp,'w',encoding='utf-8'), ensure_ascii=False, indent=1)
 
 tot = lambda m: sum(min(x['e'],VEND)-x['s'] for x in ST if x['m']==m)
 print("✅ stage.json —", len(ST), "مشهد")

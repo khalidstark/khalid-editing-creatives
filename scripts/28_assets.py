@@ -228,7 +228,7 @@ if CMD == "search":
             if it["kind"] == "photo":
                 try: open(os.path.join(d, f"{i+1:02d}.jpg"), "wb").write(get(it["full"], raw=True, timeout=40))
                 except Exception: pass
-    json.dump({"query": q, "kind": kind, "items": items}, open(os.path.join(d, "cand.json"), "w"), ensure_ascii=False, indent=1)
+    json.dump({"query": q, "kind": kind, "items": items}, open(os.path.join(d, "cand.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     out = os.path.join(CAND, slug + ".jpg"); sheet(items, d, out)
     print(f"🔎 «{q}» · {len(items)} مرشّح ({' · '.join(notes)})")
     print(f"   الورقة: {out}")

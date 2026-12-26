@@ -54,5 +54,5 @@ for f in sorted(x for x in os.listdir(in_dir) if x.lower().endswith(".jpg")):
         row["face"] = {"x": b.xmin * W, "y": b.ymin * H, "w": b.width * W, "h": b.height * H}
     meta.append(row)
 
-json.dump(meta, open(os.path.join(out_dir, "meta.json"), "w"), ensure_ascii=False)
+json.dump(meta, open(os.path.join(out_dir, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
 print(f"✅ {len(meta)} فريم")

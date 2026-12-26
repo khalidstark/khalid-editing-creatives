@@ -38,7 +38,7 @@ elif REM:
     if os.path.exists(os.path.join(W, "sfx_events.json")):   # مكتبة الأصوات الحقيقية — بأي أسلوب (الأساليب تنخلط)
         _vm = os.path.join(os.path.dirname(K), "styles", "collage", "mix_sfx.py")
         subprocess.run([sys.executable, _vm, W], capture_output=True, cwd=W)
-        _sj = os.path.join(W, "sfx.json"); _d = json.load(open(_sj)); _d.setdefault("outro", 0); json.dump(_d, open(_sj, "w"), ensure_ascii=False)
+        _sj = os.path.join(W, "sfx.json"); _d = json.load(open(_sj)); _d.setdefault("outro", 0); json.dump(_d, open(_sj, "w", encoding="utf-8"), ensure_ascii=False)
     rows.append(run("19 فراغ · جمود · شعر", [sys.executable, f"{K}/19_scene_audit.py", W]))
 else:
     rows.append(run("08 المنطقة الآمنة",  ["node", f"{K}/08_safe_check.js", W]))
