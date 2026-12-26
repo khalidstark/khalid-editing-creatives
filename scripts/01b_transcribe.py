@@ -66,7 +66,7 @@ for seg in out["segments"]:
         core = strip(w["word"])
         if core in DM: w["word"] = w["word"].replace(core, DM[core])
     seg["text"] = "".join(w["word"] for w in seg["words"]) if seg["words"] else seg["text"]
-json.dump(out, open(W + "a.json", "w"), ensure_ascii=False, indent=1)
+json.dump(out, open(W + "a.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 nw = sum(len(s["words"]) for s in out["segments"])
 print(f"✅ a.json — {MODEL} · {len(out['segments'])} جملة · {nw} كلمة · {dt:.0f} ثانية")
 print("الخطوة التالية: صحّح كل جملة بـfixes.json (التفريغ يغلط بالعامية) ثم 02_captions.py")

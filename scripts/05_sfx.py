@@ -503,7 +503,7 @@ pcm = (buf * 32767).astype('<i2')
 st = np.repeat(pcm[:, None], 2, axis=1).ravel()
 w = wave.open(S + "sfx.wav", "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes(st.tobytes()); w.close()
-json.dump({"leads": LEADS, "lib": sorted(LIBSET)}, open(S + "sfx.lead.json", "w"), ensure_ascii=False, indent=1)
+json.dump({"leads": LEADS, "lib": sorted(LIBSET)}, open(S + "sfx.lead.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 peak = float(np.max(np.abs(buf)))
 dbfs = 20 * np.log10(peak) if peak > 0 else -99
