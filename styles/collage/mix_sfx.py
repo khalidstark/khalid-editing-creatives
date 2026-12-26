@@ -49,7 +49,9 @@ OPTS=json.load(open(W+'sfx_opts.json')) if os.path.exists(W+'sfx_opts.json') els
 GAIN=float(OPTS.get('gain_db',0.0)); REPOK=set(OPTS.get('repeat_ok',[]))
 MAXL={(round(e[0],3),e[1]):float(e[4]) for e in EV if len(e)>4 and e[4]}
 EGAIN={(round(e[0],3),e[1]):float(e[5]) for e in EV if len(e)>5 and e[5]}
-def elen(t,n): return min(dur[n],MAXL.get((round(t,3),n),dur[n]))
+def elen(t,n):
+    """طول الصوت n عند الزمن t بالثواني، بعد القصّ بالحد الأقصى المحدد بالحدث إن وُجد."""
+    return min(dur[n],MAXL.get((round(t,3),n),dur[n]))
 def _onset(x):
     # ⛔ الورق والقلم يبدون ناعمين: المسموع يتأخر ٢١٢–٢٤٤ م.ث عن بداية الملف (قاسه 05b).
     #    نقيس **بنفس مقياس الحاكم بالحرف** (أول عيّنة > ٢٥٪ من ذروة أول ٠٫٩ ث، بلا تنعيم)،
