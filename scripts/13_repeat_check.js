@@ -13,7 +13,7 @@ const M=fs.existsSync(MF)?JSON.parse(fs.readFileSync(MF,'utf8')):{videos:[],mech
 if(!M.videos.length){ console.log('✅ السجل فاضي (أول مقطع) — ما فيه شي يتكرر'); process.exit(0); }
 /* ريموشن: المشاهد مكوّنات بـScenes.tsx — كان الفاحص يقرأ compose.html بس فيطلّع «مشاهد: 0»
    ويقول «ولا آلية مكرّرة» وهو ما فحص شيئاً. */
-const TSX=fs.existsSync(W+'Scenes.tsx'), HTML=fs.existsSync(W+'compose.html');
+const TSX=fs.existsSync(W+'Scenes.tsx');
 const src=TSX ? fs.readFileSync(W+'Scenes.tsx','utf8') : fs.readFileSync(W+'compose.html','utf8');
 
 const SKIP=new Set(['X','Math','T','rr','sh','nsh','pr','cl','ease','eio','back','lerp','rgba','cBG','cINK',
