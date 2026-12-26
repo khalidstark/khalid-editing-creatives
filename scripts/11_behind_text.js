@@ -9,7 +9,6 @@
    والحروف تبقى بارزة على الجانبين.  يحتاج: ffmpeg + (ماك: أدوات Xcode · ويندوز: mediapipe). */
 const path=require('path'), fs=require('fs'), cp=require('child_process');
 const W=path.resolve(process.argv[2])+path.sep, MODE=process.argv[3]||'plan';
-const SC=path.dirname(path.resolve(process.argv[1]))+path.sep;
 const caps=JSON.parse(fs.readFileSync(W+'caps.json','utf8'));
 const FPS=30, MAXW=4, MINDUR=0.85;
 
