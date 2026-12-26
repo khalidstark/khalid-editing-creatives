@@ -9,7 +9,7 @@ function data(...p){ return path.join(HOME,...p); }
 /* أداة الرسم بالمتصفح: تُنزَّل مرة وحدة بمجلد بيانات المستخدم (tools/) لأن مجلد المهارة للقراءة فقط */
 function puppeteer(){
   for(const p of [process.env.PUPPETEER_PATH,'puppeteer-core',path.join(HOME,'tools','node_modules','puppeteer-core')]){
-    if(!p) continue; try{ return require(p); }catch(e){}
+    if(!p) continue; try{ return require(p); }catch{}
   }
   throw new Error('ما لقيت أداة الرسم — شغّل scripts/00_setup.sh --install');
 }
@@ -23,7 +23,7 @@ function chrome(){
          path.join(process.env['PROGRAMFILES(X86)']||'C:\\Program Files (x86)','Google\\Chrome\\Application\\chrome.exe'),
          path.join(process.env.LOCALAPPDATA||'','Google\\Chrome\\Application\\chrome.exe')]
       : ['/usr/bin/google-chrome','/usr/bin/chromium'];
-  return c.find(p=>{ try{ return fs.existsSync(p); }catch(e){ return false; } })||c[0];
+  return c.find(p=>{ try{ return fs.existsSync(p); }catch{ return false; } })||c[0];
 }
 /* قاصّ الشخص وكاشف الوجه: بالماك مكتبة أبل (Vision) تُبنى مرة، وبغيره نسخة بايثون (mediapipe).
    يرجّع الأمر اللي ينادى بـ <in> <out> [quality] [feather] — أو null لو ما تجهّز. */
@@ -33,7 +33,7 @@ function personmask(binDir){
     if(!fs.existsSync(BIN)){
       fs.mkdirSync(binDir,{recursive:true});
       try{ cp.execSync('swiftc -O -o '+JSON.stringify(BIN)+' '+JSON.stringify(path.join(__dirname,'personmask.swift')),{stdio:'pipe'}); }
-      catch(e){ return null; }
+      catch{ return null; }
     }
     return JSON.stringify(BIN);
   }
